@@ -51,8 +51,8 @@ const cartSlice = createSlice({
         (cartItem) => cartItem.id === item.id
       );
 
-      if (existingItem) {
-      } else {
+      if (!existingItem) {
+
         state.wish.push(item);
         saveToLocalStorage("wish", state.wish);
       }
